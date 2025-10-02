@@ -167,6 +167,21 @@ Explicación: La IP de origen externa intentó autenticarse sin éxito, lo que s
 ### Ejemplo 3 – Log Válido (Base de Datos) - Deepseek (Lastest Version)
 
 **Entrada:**
+```text
+[2025-10-01 12:03:45] INFO: Usuario 'admin' inició sesión desde IP 192.168.1.10
+[2025-10-01 12:04:02] QUERY: SELECT * FROM clientes WHERE ciudad = 'Santiago'
+[2025-10-01 12:04:15] INSERT: Nuevo registro en tabla 'ventas' (id=10234, cliente_id=56, total=45990)
+[2025-10-01 12:05:01] UPDATE: Tabla 'clientes' actualizada (id=56, email='nuevo@email.com')
+[2025-10-01 12:06:22] DELETE: Registro eliminado de tabla 'productos' (id=789)
+[2025-10-01 12:07:10] ERROR: Fallo al conectar con base de datos secundaria (timeout)
+[2025-10-01 12:08:33] TRANSACTION: Inicio de transacción (id_tx=9981)
+[2025-10-01 12:08:34] TRANSACTION: Commit exitoso (id_tx=9981)
+[2025-10-01 12:09:00] WARNING: Consulta lenta detectada (duración=5.2s, query="SELECT * FROM pedidos WHERE estado='pendiente'")
+[2025-10-01 12:10:45] INFO: Usuario 'jlopez' cerró sesión
+```
+
+
+**Salida:**
 
 ```text
 [Análisis línea a línea]
@@ -207,21 +222,6 @@ Monitorear recurso del servidor principal (CPU, memoria, disco) | Equipo de Infr
 [Riesgo estimado] Medio
 
 ```
-
-**Salida:**
-```text
-[2025-10-01 12:03:45] INFO: Usuario 'admin' inició sesión desde IP 192.168.1.10
-[2025-10-01 12:04:02] QUERY: SELECT * FROM clientes WHERE ciudad = 'Santiago'
-[2025-10-01 12:04:15] INSERT: Nuevo registro en tabla 'ventas' (id=10234, cliente_id=56, total=45990)
-[2025-10-01 12:05:01] UPDATE: Tabla 'clientes' actualizada (id=56, email='nuevo@email.com')
-[2025-10-01 12:06:22] DELETE: Registro eliminado de tabla 'productos' (id=789)
-[2025-10-01 12:07:10] ERROR: Fallo al conectar con base de datos secundaria (timeout)
-[2025-10-01 12:08:33] TRANSACTION: Inicio de transacción (id_tx=9981)
-[2025-10-01 12:08:34] TRANSACTION: Commit exitoso (id_tx=9981)
-[2025-10-01 12:09:00] WARNING: Consulta lenta detectada (duración=5.2s, query="SELECT * FROM pedidos WHERE estado='pendiente'")
-[2025-10-01 12:10:45] INFO: Usuario 'jlopez' cerró sesión
-```
-
 
 -----
 
